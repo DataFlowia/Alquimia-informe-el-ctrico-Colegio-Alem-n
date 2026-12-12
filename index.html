@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Ejecutivo — Infraestructura Eléctrica Parvulario | Colegio Alemán de Osorno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #030305;
+      --bg-surface: #0a0b10;
+      --bg-card: #0e1018;
+      --bg-card-elevated: #141722;
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.14);
+      --cyan-glow: rgba(0, 240, 255, 0.35);
+      --magenta: #ff007f;
+      --magenta-dim: rgba(255, 0, 127, 0.14);
+      --magenta-glow: rgba(255, 0, 127, 0.35);
+      --text-primary: #f3f6fc;
+      --text-secondary: #a6b0c3;
+      --text-muted: #6c768a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --success: #00e5a0;
+      --warning: #ffb800;
+      --danger: #ff3b6b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-display: 'Quicksand', 'Roboto', sans-serif;
+      --font-body: 'Roboto', 'Quicksand', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #030305;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 0, 127, 0.08), transparent 38%),
+        linear-gradient(180deg, #040407 0%, #000000 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 6, 10, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.2vw, 1.32rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-neon {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.52rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-neon:hover {
+      background: rgba(0, 240, 255, 0.18);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-neon.magenta {
+      border-color: rgba(255, 0, 127, 0.5);
+      background: rgba(255, 0, 127, 0.1);
+      color: #ff66b2;
+    }
+
+    .btn-neon.magenta:hover {
+      background: rgba(255, 0, 127, 0.22);
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.35);
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    .main-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(14, 16, 24, 0.96), rgba(8, 10, 16, 0.98));
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--cyan));
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.22;
+      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 55%, var(--magenta) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .meta-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+    }
+
+    .meta-pill strong {
+      color: var(--cyan);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: rgba(5, 6, 10, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-card.accent-magenta .kpi-value {
+      color: var(--magenta);
+    }
+
+    .kpi-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Sections Stack */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    /* Animated Perimeter Hover Container */
+    .perimeter-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      overflow: hidden;
+      padding: 2px; /* Space for perimeter laser line */
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Rotating Conic Gradient Perimeter Beam (active on hover) */
+    .perimeter-card::before {
+      content: "";
+      position: absolute;
+      inset: -65%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 250deg,
+        var(--cyan) 295deg,
+        #ffffff 320deg,
+        var(--magenta) 345deg,
+        transparent 360deg
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      animation: spinPerimeter 4.2s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .perimeter-card:hover::before,
+    .perimeter-card:focus-within::before {
+      opacity: 1;
+    }
+
+    @keyframes spinPerimeter {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, #0d1017 0%, #090b10 100%);
+      border-radius: calc(var(--radius-lg) - 2px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    /* Accordion Header Button */
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      transition: background 0.25s ease;
+    }
+
+    .accordion-trigger:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .section-badge {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .perimeter-card:nth-child(even) .section-badge {
+      background: var(--magenta-dim);
+      color: #ff66b2;
+      border-color: rgba(255, 0, 127, 0.4);
+    }
+
+    .trigger-heading-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .trigger-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 1.9vw, 1.28rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .trigger-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .chevron-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .chevron-box {
+      transform: rotate(180deg);
+      background: var(--magenta-dim);
+      border-color: rgba(255, 0, 127, 0.5);
+      color: #ff66b2;
+    }
+
+    /* Smooth Collapsible Panel */
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .accordion-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-overflow {
+      overflow: hidden;
+    }
+
+    .accordion-body {
+      padding: 0 1.4rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 1.25rem;
+    }
+
+    .prose-block p {
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    .prose-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-cyan {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .highlight-magenta {
+      color: #ff5ca8;
+      font-weight: 600;
+    }
+
+    /* Sub-grids & Cards inside sections */
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .standards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .standard-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      border-left: 4px solid var(--cyan);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .standard-item:nth-child(even) {
+      border-left-color: var(--magenta);
+      border-color: rgba(255, 0, 127, 0.18);
+    }
+
+    .standard-item h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .norm-tag {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .standard-item:nth-child(even) .norm-tag {
+      background: rgba(255, 0, 127, 0.14);
+      color: #ff66b2;
+    }
+
+    .standard-item p {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.52;
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(4, 5, 9, 0.85);
+      margin-top: 0.6rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--cyan);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+      letter-spacing: 0.02em;
+    }
+
+    thead th:last-child {
+      color: #ff70b8;
+    }
+
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    .pill-status {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-blocker {
+      background: rgba(255, 0, 127, 0.16);
+      color: #ff66b2;
+      border: 1px solid rgba(255, 0, 127, 0.35);
+    }
+
+    .pill-ok {
+      background: rgba(0, 229, 160, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(0, 229, 160, 0.35);
+    }
+
+    .pill-warn {
+      background: rgba(255, 184, 0, 0.14);
+      color: var(--warning);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+    }
+
+    /* Governance Cards */
+    .gov-list {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 900px) {
+      .gov-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .gov-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .gov-box h4 {
+      font-family: var(--font-display);
+      color: var(--cyan);
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .gov-box:nth-child(2) h4 {
+      color: #ff66b2;
+    }
+
+    .gov-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Recommendation Callout */
+    .recommendation-box {
+      margin-top: 1rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(120deg, rgba(0, 240, 255, 0.09), rgba(255, 0, 127, 0.09));
+      border: 1px solid rgba(0, 240, 255, 0.32);
+    }
+
+    .recommendation-box h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .recommendation-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Corporate Footer */
+    .site-footer {
+      background: #040407;
+      border-top: 1px solid rgba(255, 0, 127, 0.25);
+      padding: 1.35rem 1.25rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-line {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .footer-line span.sep {
+      color: var(--cyan);
+      margin: 0 0.35rem;
+    }
+
+    .footer-line a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .footer-line a:hover {
+      color: #ff66b2;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header with Base64 Corporate Logo -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <img
+          class="brand-logo"
+          alt="DataflowIA Logo"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnMSIg str2lkPSIwIiB5MT0iMCIgeDI9IjY0IiB5Mj0iNjQiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMGYwZmYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZjAwN2YiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzA5MGIxMiIvPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI1OCIgaGVpZ2h0PSI1OCIgcng9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZzEpIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0xOCA0MXYtMThsMTQgOCAxNC04djE4IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGYwZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxOSIgcj0iNC41IiBmaWxsPSIjZmYwMDdmIi8+PC9zdmc+"
+        />
+        <div class="brand-titles">
+          <span class="brand-kicker">Informe Ejecutivo de Ingeniería y Cumplimiento</span>
+          <h1 class="brand-title">Infraestructura Eléctrica — Nivel Educación Parvulario</h1>
+          <span class="brand-subtitle">Honorable Directorio · Colegio Alemán de Osorno · 12 de diciembre de 2026</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-neon" id="btnExpandAll">Expandir todo</button>
+        <button type="button" class="btn-neon magenta" id="btnCollapseAll">Colapsar todo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Hero Executive Summary & KPI Strip -->
+    <section class="hero-banner" aria-label="Resumen Ejecutivo">
+      <div class="hero-top">
+        <div>
+          <h2 class="hero-heading">Seguridad Infantil, Blindaje Normativo y Gobernanza de Obra</h2>
+          <div class="meta-pills">
+            <span class="meta-pill"><strong>Destinatario:</strong> Honorable Directorio — Colegio Alemán de Osorno</span>
+            <span class="meta-pill"><strong>Ubicación:</strong> Osorno, Región de Los Lagos, Chile</span>
+            <span class="meta-pill"><strong>Alcance:</strong> Kínder, Medio Mayor y Sala Cuna (2 a 6 años)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Diferenciales Críticos</div>
+          <div class="kpi-value">≤ 30 mA · Máx. 3/diff</div>
+          <p class="kpi-desc">Protección diferencial integral en 100% de circuitos (alumbrado y enchufes) bajo RIC N° 02 y N° 10.</p>
+        </div>
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-label">Altura Segura de Fuerza</div>
+          <div class="kpi-value">≥ 1,45 m + Obturador</div>
+          <p class="kpi-desc">Fuera del alcance infantil en salas y mudadores, con alvéolos protegidos e IP44+ en zonas húmedas.</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sobrecosto vs. Básico</div>
+          <div class="kpi-value">+18% a +30% partida</div>
+          <p class="kpi-desc">Equivale a menos del 1,5%–2,5% del costo total de obra y elimina riesgos de clausura o rechazo de seguros.</p>
+        </div>
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-label">Control de Avance</div>
+          <div class="kpi-value">5 Hitos (Gates)</div>
+          <p class="kpi-desc">Hitos bloqueantes desde auditoría pre-obra hasta TE1 SEC, DOM Osorno, MINEDUC y aseguradora.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Sections -->
+    <div class="sections-stack" id="accordionStack">
+
+      <!-- 1. Propósito y Alcance Estratégico -->
+      <article class="perimeter-card">
+        <div class="card-inner">
+          <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-1">
+            <span class="trigger-left">
+              <span class="section-badge">01</span>
+              <span class="trigger-heading-wrap">
+                <span class="trigger-title">Propósito y Alcance Estratégico del Informe</span>
+                <span class="trigger-subtitle">Protección de vidas humanas y blindaje institucional para menores de 2 a 6 años</span>
+              </span>
+            </span>
+            <span class="chevron-box" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-collapse is-open" id="panel-1">
+            <div class="accordion-overflow">
+              <div class="accordion-body prose-block">
+                <p>
+                  El desarrollo de instalaciones eléctricas para un establecimiento de educación parvularia (<span class="highlight-cyan">kínder, medio mayor y sala cuna</span>) constituye una obra de infraestructura crítica. A diferencia de una edificación administrativa o residencial convencional, alberga a menores de entre <span class="highlight-magenta">2 y 6 años</span> con menor masa corporal, menor impedancia cutánea y ausencia de percepción del riesgo eléctrico.
+                </p>
+                <p>
+                  El proyecto eléctrico debe concebirse como un sistema integral de protección de vidas humanas y blindaje institucional. Este informe consolida los hitos técnicos, normativos, contractuales y legales exigibles antes, durante y al cierre de la ejecución ante la <span class="highlight-cyan">SEC</span>, la <span class="highlight-cyan">DOM de Osorno</span>, <span class="highlight-cyan">MINEDUC / Superintendencia de Educación</span> y las <span class="highlight-cyan">compañías de seguros</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Ecosistema Normativo e Institucional -->
+      <article class="perimeter-card">
+        <div class="card-inner">
+          <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-2">
+            <span class="trigger-left">
+              <span class="section-badge">02</span>
+              <span class="trigger-heading-wrap">
+                <span class="trigger-title">Ecosistema Normativo e Institucional Aplicable</span>
+                <span class="trigger-subtitle">Cuatro pilares normativos interdependientes para habilitación y operación segura</span>
+              </span>
+            </span>
+            <span class="chevron-box" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-collapse is-open" id="panel-2">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Organismo / Entidad</th>
+                        <th>Marco Normativo Principal</th>
+                        <th>Exigencia Central sobre el Proyecto</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>SEC</strong> (Superintendencia de Electricidad y Combustibles)</td>
+                        <td>D.S. N° 8/2019 (Ministerio de Energía) y Pliegos Técnicos Normativos RIC (N° 01 al N° 19).</td>
+                        <td>Diseño, ejecución y declaración TE1 firmada por instalador autorizado (Clase A); uso exclusivo de materiales con certificación SEC vigente y protocolos de medición comprobables.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Municipalidad de Osorno / DOM</strong></td>
+                        <td>Ley General de Urbanismo y Construcciones (LGUC) y OGUC.</td>
+                        <td>Permiso de edificación / cambio de destino, concordancia entre arquitectura y especialidades, y Recepción Definitiva de Obras respaldada por certificado TE1.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>MINEDUC / Superintendencia de Educación</strong></td>
+                        <td>Ley N° 20.832 (Autorización de Funcionamiento Parvulario) y D.S. N° 548/1988 (Planta Física).</td>
+                        <td>Cumplimiento estricto de habitabilidad, iluminancia, seguridad física, servicios higiénicos y habilitación previa a la apertura y funcionamiento.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Compañías de Seguros y Laboratorios</strong></td>
+                        <td>Pólizas de incendio, responsabilidad civil y ensayos de laboratorio (DICTUC / IDIEM).</td>
+                        <td>Vigencia de certificaciones SEC, mantención preventiva, ausencia de instalaciones fuera de norma y respaldo técnico de materiales críticos.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Estándares Técnicos Críticos de Seguridad Infantil -->
+      <article class="perimeter-card">
+        <div class="card-inner">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-3">
+            <span class="trigger-left">
+              <span class="section-badge">03</span>
+              <span class="trigger-heading-wrap">
+                <span class="trigger-title">Estándares Técnicos Críticos de Seguridad Infantil</span>
+                <span class="trigger-subtitle">Cinco requisitos intransables en planos, especificaciones y montaje</span>
+              </span>
+            </span>
+            <span class="chevron-box" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-collapse" id="panel-3">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="standards-grid">
+                  <div class="standard-item">
+                    <h4>
+                      <span>Centros de Fuerza Fuera del Alcance Infantil</span>
+                      <span class="norm-tag">RIC N° 10 / N° 11</span>
+                    </h4>
+                    <p>Prohibidos a cota residencial (0,30 m–0,40 m) en salas de actividades, mudadores y zonas de tránsito infantil. Deben proyectarse en cota elevada (≥1,40 m–1,50 m) con alvéolos protegidos (obturadores mecánicos internos) y tapas estancas (IP44 o superior) en baños y mudadores.</p>
+                  </div>
+                  <div class="standard-item">
+                    <h4>
+                      <span>Protección Diferencial Integral</span>
+                      <span class="norm-tag">RIC N° 02 / N° 10</span>
+                    </h4>
+                    <p>El 100% de los circuitos —alumbrado y enchufes— debe contar con interruptores diferenciales de alta sensibilidad (≤30 mA), máximo 3 circuitos por diferencial y selectividad/independencia funcional para evitar que una falla deje una sala a oscuras.</p>
+                  </div>
+                  <div class="standard-item">
+                    <h4>
+                      <span>Conductores Libres de Halógenos</span>
+                      <span class="norm-tag">RIC N° 04</span>
+                    </h4>
+                    <p>Obligatorios en recintos educacionales y de reunión de personas: baja emisión de humos opacos y baja toxicidad (tipo RZ1-K / H07Z1-K). Cables convencionales de PVC quedan estrictamente prohibidos por riesgo de gases tóxicos en incendio.</p>
+                  </div>
+                  <div class="standard-item">
+                    <h4>
+                      <span>Iluminación Fotométrica y Respaldo de Emergencia</span>
+                      <span class="norm-tag">RIC N° 10 / D.S. N° 548</span>
+                    </h4>
+                    <p>Respaldada por estudio fotométrico (DIALux): 300 a 500 lux en aulas parvularias, uniformidad U0≥0,60, deslumbramiento UGR≤19 e índice de reproducción cromática Ra≥80, más iluminación de emergencia autónoma y señalética en vías de evacuación, salidas, pasillos y tableros.</p>
+                  </div>
+                  <div class="standard-item" style="grid-column: 1 / -1;">
+                    <h4>
+                      <span>Tableros Restringidos y Sistema de Puesta a Tierra Calculado</span>
+                      <span class="norm-tag">RIC N° 02 / RIC N° 06</span>
+                    </h4>
+                    <p>Tableros fuera de aulas infantiles, con puerta con llave, rotulación legible y diagrama unilineal interior. Sistema de puesta a tierra diseñado a partir de medición previa de resistividad del terreno, asegurando valores conformes al RIC N° 06.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Realidad de Gestión y Gobernanza -->
+      <article class="perimeter-card">
+        <div class="card-inner">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-4">
+            <span class="trigger-left">
+              <span class="section-badge">04</span>
+              <span class="trigger-heading-wrap">
+                <span class="trigger-title">Realidad de Gestión y Gobernanza: Diseño vs. Ejecución</span>
+                <span class="trigger-subtitle">Trazabilidad estricta entre proyectista externo (Luis González) e ingenieros ejecutores</span>
+              </span>
+            </span>
+            <span class="chevron-box" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-collapse" id="panel-4">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1rem;">
+                  En el esquema actual —proyectista externo (Luis González) bajo oferta gratuita contra resultado y ejecución a cargo de ingenieros eléctricos calificados— el Directorio debe exigir trazabilidad formal:
+                </p>
+                <div class="gov-list">
+                  <div class="gov-box">
+                    <h4>1. Ningún Plano se Construye sin Auditoría Previa</h4>
+                    <p>Un expediente sin memoria de cálculo completa, estudio fotométrico o resistividad de suelo traslada el riesgo legal y técnico directamente a los ingenieros ejecutores que firmarán el TE1 ante la SEC.</p>
+                  </div>
+                  <div class="gov-box">
+                    <h4>2. Revisión y Carta Formal de Observaciones</h4>
+                    <p>Antes de comprar materiales o abrir zanjas, los ingenieros ejecutores auditan el proyecto mediante Checklist de 23 puntos críticos y emiten observaciones formales por escrito para corrección previa a la orden de proceder.</p>
+                  </div>
+                  <div class="gov-box">
+                    <h4>3. Control Logístico y Prohibición de Sustituciones</h4>
+                    <p>Prohibido el ingreso a obra de materiales sin certificado/código QR SEC vigente, ficha técnica del fabricante y, en partidas críticas o ensayos de laboratorio, respaldos certificados por DICTUC o IDIEM.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Matriz de Riesgos e Impacto -->
+      <article class="perimeter-card">
+        <div class="card-inner">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-5">
+            <span class="trigger-left">
+              <span class="section-badge">05</span>
+              <span class="trigger-heading-wrap">
+                <span class="trigger-title">Matriz de Riesgos e Impacto ante Incumplimientos o Siniestros</span>
+                <span class="trigger-subtitle">Escenarios sin siniestro (fiscalización) vs. con siniestro (incendio o accidente fatal)</span>
+              </span>
+            </span>
+            <span class="chevron-box" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-collapse" id="panel-5">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Frente de Exposición</th>
+                        <th>Escenario sin Siniestro (Fiscalización)</th>
+                        <th>Escenario con Siniestro (Incendio o Accidente Fatal)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Administrativo / Educacional</strong><br /><span style="font-size:0.8rem;color:var(--text-muted)">MINEDUC y Supereduc</span></td>
+                        <td>Multas económicas, órdenes de subsanación, suspensión temporal o revocación de Autorización de Funcionamiento / Reconocimiento Oficial, impidiendo operar el nivel parvulario.</td>
+                        <td>Clausura inmediata del establecimiento, sumarios administrativos de máxima gravedad y pérdida de habilitación institucional.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Técnico / Municipal</strong><br /><span style="font-size:0.8rem;color:var(--text-muted)">SEC y DOM Osorno</span></td>
+                        <td>Procesos sancionatorios bajo Ley N° 18.410 (multas SEC), denegación de Recepción Definitiva DOM y paralización de obras o uso del inmueble.</td>
+                        <td>Investigación técnica de causa de siniestro por SEC, sanciones a responsables técnicos y caducidad de permisos de funcionamiento municipal.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Asegurador y Patrimonial</strong><br /><span style="font-size:0.8rem;color:var(--text-muted)">Compañías de Seguros</span></td>
+                        <td>Observaciones en inspecciones de riesgo, recargos en primas o condicionamiento de cobertura.</td>
+                        <td>Rechazo o reducción de indemnización por infracción grave a normas de seguridad o falta de certificación TE1, trasladando reconstrucción y daños al patrimonio del Colegio.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Judicial (Civil y Penal)</strong><br /><span style="font-size:0.8rem;color:var(--text-muted)">Padres y Apoderados</span></td>
+                        <td>Reclamos formales ante la Superintendencia de Educación y pérdida de confianza de la comunidad escolar.</td>
+                        <td>Demandas civiles de indemnización (daño emergente, lucro cesante y elevado daño moral) por incumplimiento del deber de seguridad; investigaciones penales por cuasidelito de lesiones u homicidio en posición de garante.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Hoja de Ruta y 5 Hitos de Control -->
+      <article class="perimeter-card">
+        <div class="card-inner">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-6">
+            <span class="trigger-left">
+              <span class="section-badge">06</span>
+              <span class="trigger-heading-wrap">
+                <span class="trigger-title">Hoja de Ruta y 5 Hitos de Control para el Directorio</span>
+                <span class="trigger-subtitle">Gates obligatorios de aprobación con entregables verificables y condiciones bloqueantes</span>
+              </span>
+            </span>
+            <span class="chevron-box" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-collapse" id="panel-6">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Hito</th>
+                        <th>Etapa del Proyecto</th>
+                        <th>Entregable / Evidencia Exigible al Directorio</th>
+                        <th>Condición de Avance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Hito 1</strong></td>
+                        <td>Auditoría y Validación del Proyecto</td>
+                        <td>Checklist de Auditoría Pre-Obra aprobado + Carta de observaciones subsanadas + Licencia SEC Clase A verificada.</td>
+                        <td><span class="pill-status pill-blocker">Bloqueante</span><br /><span style="font-size:0.82rem;">No se compran materiales ni se inicia obra sin firma.</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Hito 2</strong></td>
+                        <td>Certificación de Suministros y Logística</td>
+                        <td>Carpeta de certificados SEC (QR), fichas técnicas y respaldos DICTUC / IDIEM de conductores, protecciones y enchufes.</td>
+                        <td><span class="pill-status pill-blocker">Bloqueante</span><br /><span style="font-size:0.82rem;">Prohibido instalar sin certificación SEC archivada.</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Hito 3</strong></td>
+                        <td>Ejecución y Supervisión en Obra</td>
+                        <td>Registro fotográfico de canalizaciones, alturas de montaje (≥1,45 m), tableros con llave y puesta a tierra antes de cerrar muros/radieres.</td>
+                        <td><span class="pill-status pill-warn">Inspección</span><br /><span style="font-size:0.82rem;">Inspección por ingenieros ejecutores y coordinación arquitectónica.</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Hito 4</strong></td>
+                        <td>Protocolos de Medición Pre-TE1</td>
+                        <td>Acta de Mediciones en Terreno firmada (continuidad PE, aislación MΩ, puesta a tierra Ω, disparo diferencial en ms y emergencia).</td>
+                        <td><span class="pill-status pill-blocker">Bloqueante</span><br /><span style="font-size:0.82rem;">Ningún circuito se energiza definitivamente sin aprobar pruebas.</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Hito 5</strong></td>
+                        <td>Certificación Legal y Habilitación</td>
+                        <td>Comprobante TE1 aprobado por SEC + Recepción Definitiva DOM Osorno + Autorización MINEDUC + envío de carpeta a aseguradora.</td>
+                        <td><span class="pill-status pill-ok">Hito de Apertura</span><br /><span style="font-size:0.82rem;">Única condición que habilita el ingreso de alumnos y personal.</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Opinión Técnica: Básico vs. Blindado & Impacto Financiero -->
+      <article class="perimeter-card">
+        <div class="card-inner">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-7">
+            <span class="trigger-left">
+              <span class="section-badge">07</span>
+              <span class="trigger-heading-wrap">
+                <span class="trigger-title">Opinión Técnica: Estándar Básico vs. Instalación Blindada</span>
+                <span class="trigger-subtitle">Comparación técnica, impacto financiero/patrimonial y conclusión para el Directorio</span>
+              </span>
+            </span>
+            <span class="chevron-box" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-collapse" id="panel-7">
+            <div class="accordion-overflow">
+              <div class="accordion-body">
+                <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 0.85rem;">
+                  Ejecutar una instalación blindada bajo Pliegos RIC, SEC, MINEDUC y seguridad infantil implica un <span class="highlight-cyan">18% a 30% adicional sobre la partida eléctrica</span> (menos del <span class="highlight-cyan">1,5%–2,5%</span> del costo total de construcción o habilitación), eliminando riesgos de clausura, rechazo de seguros y pasivos judiciales.
+                </p>
+
+                <h4 style="font-family:var(--font-display);color:var(--cyan);margin:1rem 0 0.35rem;">1. Comparación Técnica</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Dimensión Técnica</th>
+                        <th>Instalación Básica / Mínima ("Estándar Residencial")</th>
+                        <th>Instalación Blindada (RIC + SEC + MINEDUC + Seguridad Infantil)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Conductores eléctricos</strong></td>
+                        <td>Cable PVC/EVA convencional (NYA/THHN estándar) con humo negro denso y gases tóxicos/corrosivos al quemarse.</td>
+                        <td>Conductores libres de halógenos (RZ1-K / H07Z1-K), baja emisión de humos opacos y baja toxicidad (RIC N° 04).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Enchufes y altura de montaje</strong></td>
+                        <td>Enchufes estándar sin obturador a 0,30 m–0,40 m del piso, al alcance directo de niños.</td>
+                        <td>Cota elevada (≥1,45 m) fuera del alcance infantil, obturadores mecánicos internos y tapas IP44+ en zonas húmedas (RIC N° 10 / 11).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Protección diferencial</strong></td>
+                        <td>Un diferencial general o solo en enchufes, dejando alumbrado sin protección ante contacto indirecto.</td>
+                        <td>Diferenciales ≤30 mA en 100% de circuitos (enchufes y alumbrado), máximo 3 circuitos por diferencial y selectividad coordinada (RIC N° 02).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Iluminación y emergencia</strong></td>
+                        <td>Cálculo "a ojo" por cantidad de luminarias sin estudio fotométrico; respaldo de emergencia insuficiente.</td>
+                        <td>Estudio fotométrico (DIALux): 300–500 lux, U0≥0,60, UGR≤19 (RIC N° 10 / D.S. N° 548) + alumbrado autónomo y señalética completa.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Puesta a tierra (PAT)</strong></td>
+                        <td>Barra Copperweld única sin medición previa de resistividad ni cámara de registro accesible.</td>
+                        <td>Estudio de resistividad del terreno, cálculo bajo RIC N° 06, cámara de registro y medición certificada con telurómetro calibrado.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Tableros y trazabilidad</strong></td>
+                        <td>Tablero sin llave en pasillo accesible, rotulación manual y sin archivo de certificados SEC.</td>
+                        <td>Tablero con puerta con llave en recinto restringido, diagrama unilineal interior, carpeta con certificados QR SEC y ensayos DICTUC / IDIEM.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h4 style="font-family:var(--font-display);color:#ff66b2;margin:1.25rem 0 0.35rem;">2. Comparación de Impacto Financiero y Riesgo Patrimonial</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Variable Financiera / Legal</th>
+                        <th>Impacto con Instalación Básica / Incompleta</th>
+                        <th>Impacto con Instalación Blindada y Certificada</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>CAPEX (Inversión inicial de obra eléctrica)</strong></td>
+                        <td>Base (1,00×) — Ahorro aparente en cables, diferenciales, protecciones y horas de ingeniería/medición.</td>
+                        <td>1,18× a 1,30× — Sobrecosto marginal en la partida eléctrica con ingeniería, protecciones y mediciones completas.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Costo de retrabajo y demolición</strong></td>
+                        <td>Muy Alto: Si SEC rechaza TE1 o DOM/MINEDUC observa altura o tierra, picar muros, recablear y rehacer radieres cuesta 2 a 3 veces el ahorro inicial y retrasa el año escolar.</td>
+                        <td>Cero ($0): Ejecución en una sola pasada bajo protocolo auditado antes de cerrar muros y radieres.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Multas y paralización operacional</strong></td>
+                        <td>Alto: Multas SEC (Ley N° 18.410) y Superintendencia de Educación, más clausura o no obtención de Autorización de Funcionamiento (Ley N° 20.832).</td>
+                        <td>Controlado: Respaldo documental íntegro para TE1 SEC, Recepción Definitiva DOM y MINEDUC.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Cobertura de seguros ante siniestro</strong></td>
+                        <td>Crítico (Exposición total): Ante incendio o falla sin TE1 vigente o materiales fuera de norma, la aseguradora puede rechazar indemnización y cargar 100% al patrimonio del Colegio.</td>
+                        <td>Protegido: Póliza exigible al acreditar cumplimiento normativo RIC/SEC y protocolos de medición vigentes.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Pasivo judicial (Civil y Penal)</strong></td>
+                        <td>Catastrófico: Demandas civiles por daño emergente y daño moral en accidentes graves/fatales, más responsabilidad penal por cuasidelito de lesiones/homicidio.</td>
+                        <td>Blindaje preventivo: Máximo estándar de diligencia técnica comprobable ante fiscalización o peritaje.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="recommendation-box">
+                  <h4>3. Conclusión Financiera para el Directorio</h4>
+                  <p>
+                    Elegir una instalación básica no es un ahorro: es financiar un descuento marginal de obra asumiendo un pasivo contingente ilimitado. El estándar blindado convierte un riesgo existencial (clausura, pérdida de cobertura de seguros y responsabilidad civil/penal) en una inversión acotada, amortizable y auditada desde el primer día.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <p class="footer-line">
+      <span class="sep">•</span>
+      <a href="https://www.dataflowia.com" target="_blank" rel="noopener noreferrer">www.dataflowia.com</a>
+      <span class="sep">•</span>
+      <a href="mailto:contacto@dataflowia.com">contacto@dataflowia.com</a>
+      <span class="sep">•</span>
+      <span>© 2026 todos los derechos reservados</span>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const triggers = document.querySelectorAll('.accordion-trigger');
+      const expandAllBtn = document.getElementById('btnExpandAll');
+      const collapseAllBtn = document.getElementById('btnCollapseAll');
+
+      function setAccordionState(trigger, open) {
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        trigger.setAttribute('aria-expanded', String(open));
+        panel.classList.toggle('is-open', open);
+      }
+
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+          setAccordionState(trigger, !isExpanded);
+        });
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        triggers.forEach((t) => setAccordionState(t, true));
+      });
+
+      collapseAllBtn.addEventListener('click', () => {
+        triggers.forEach((t) => setAccordionState(t, false));
+      });
+    })();
+  </script>
+</body>
+</html>
